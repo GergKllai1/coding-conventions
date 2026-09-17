@@ -14,22 +14,26 @@ It's language- and framework-agnostic: Kotlin, React, Terraform, Python, anythin
   template, it steers to the most-evolved instance in your code (`LatestXyzRepoFilter`, not an
   early `XyzRepoFilter`) before copying it — so new code is born in the current shape, and the
   exemplar it records is the good one.
-- **Batched review, never nagging.** Candidates are collected quietly and presented once at a
-  natural checkpoint as a single list (with clickable links to the real code), so you approve them
-  all, pick a subset, or skip — not one interrupting prompt per pattern.
+- **Batched review, never nagging.** Patterns Claude notices on its own are collected quietly and
+  presented once at a natural checkpoint as a single list (with clickable links to the real code),
+  so you approve them all, pick a subset, or skip — not one interrupting prompt per pattern. An
+  explicit correction ("use X here", "remember this") gets a single one-line offer at the end of
+  that turn instead.
 - **Two scopes, and a rule can be both.** *Global* (your personal cross-project style) and
   *project* (how a specific codebase does things). It suggests which; you decide. When a rule is
   general but you captured it with a concrete example (say a Kotest `runTest` style), it offers to
   record **both in one step** — the portable principle globally and the concrete, enforceable
   instantiation in the project — no double prompt, and the two aren't treated as duplicates.
-- **Bootstraps each repo.** Start work in a project with no catalog and it starts one under
-  `.claude/conventions/`, checked into the repo so your teammates get it too. Only the convention
+- **Bootstraps each repo.** Start work in a project with no catalog and it offers to start one under
+  `.claude/conventions/`, created on the first approved save (or via `/seed`) and checked into the
+  repo so your teammates get it too. Only the convention
   data lives in the repo — the mechanics come from the plugin, so nothing to drift or maintain.
-- **Applies at plan time, not just when typing.** It drops a one-line pointer in `CLAUDE.md`, so
-  conventions are in context while Claude *plans* a change (and inside planning subagents) — plans
+- **Applies at plan time, not just when typing.** It drops a short managed block in `CLAUDE.md`, so
+  conventions are in context while Claude *plans* a change (and in planning subagents, which inherit
+  the pointer and get the exact area file named in their brief) — plans
   propose code and tests in your recorded shapes instead of generic ones that get fixed up later.
-- **Stays lean.** Entries are terse — rule · why · a pointer to a real example in your code — never
-  pasted snippets. A session-start hook adds only a few-line pointer (invoke the skill before code
+- **Stays lean.** Entries are terse — rule · why · for project entries a pointer to a real example
+  in your code — never pasted snippets. A session-start hook adds only a few-line pointer (invoke the skill before code
   work, plus which catalog files exist); the skill and conventions themselves load on demand.
 
 ## Why this, and not just native memory?
@@ -39,9 +43,9 @@ The primitives here aren't unprecedented — what's different is the **disciplin
 
 - **Approval-gated.** Conventions are only recorded when you say so. No silent accumulation of
   guesses about how you like to work.
-- **Git-SHA-anchored pointers, not snippets.** Each entry points at a canonical example already in
-  your codebase — anchored with the commit where it was last confirmed — instead of duplicating
-  code. That anchor powers a cheap drift check (`git diff` against HEAD), so Claude trusts an
+- **Git-SHA-anchored pointers, not snippets.** Each project entry points at a canonical example
+  already in your codebase — anchored with the commit where it was last confirmed — instead of
+  duplicating code (global principles are pointer-free rules). That anchor powers a cheap drift check (`git diff` against HEAD), so Claude trusts an
   unchanged exemplar without re-reading it and re-verifies only when it actually moved.
 - **No duplicate sprawl.** New candidates are checked against what's already captured — overlaps
   are merged into the existing entry and contradictions are surfaced for you to resolve, so the
@@ -86,12 +90,12 @@ All commands are **manual and opt-in** — nothing scans or commits on its own.
   Run it once per repo; ongoing capture handles the rest.
 - **`/refresh`** — maintain the catalog *itself*: re-anchor exemplars that have moved, repoint ones
   that were renamed or deleted, merge duplicates, drop dead entries. Reviews the conventions, never
-  your code. Cheap; commits the whole tidy-up as one change.
+  your code. Cheap; commits the project-catalog tidy-up as one change.
 - **`/align`** — bring your *code* into line with the catalog: find violations (whoever wrote them),
   propose fixes, and apply them across similar files (**it changes code**). **Diff-scoped by default**
   (only what changed); pass `--all` for a full-repo sweep. Runs `/refresh` first so it never enforces
-  stale rules, leans on your existing linter for mechanical rules, remembers what you skip, and
-  commits **one change per convention** — each one approval-gated.
+  stale rules, leans on your existing linter for mechanical rules, remembers what you skip, and on
+  a clean tree commits **one change per convention** — each one approval-gated.
 
 ## Where your conventions live
 

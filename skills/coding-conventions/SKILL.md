@@ -16,7 +16,8 @@ Discover by listing the `conventions/` dirs (personal + project); read only the 
 ## Conventions only help when they're in context
 The one thing that makes or breaks this skill: a convention is followed only if it's loaded when the code is planned or written.
 - **Before planning, designing, or writing code in an area, read the applicable `conventions/*.md` and conform** — plans included (propose tests/code in the recorded shapes, not generic ones). A plan written without reading them is born non-conforming.
-- The **`CLAUDE.md` pointer** (see Bootstrapping) is the always-on carrier: it keeps the read-and-capture triggers in context even when this skill hasn't auto-loaded, and reaches subagents (which inherit project instructions).
+- **Verify before presenting — the step that actually holds.** Writing momentum drifts to default shapes *even when you know the convention* (e.g. generic `should {}` blocks instead of the project's `runTest` helper). So after drafting a plan or any code that includes tests/code, do a **discrete conformance pass before presenting**: re-read the matching `conventions/*.md` and rewrite any step that doesn't conform. This catches drift that "keep it in mind while writing" does not. **Keep it cheap:** relevant area file(s) only, check only the code/test steps, once, and don't open exemplar *source* unless drift is flagged.
+- Two always-on carriers keep the triggers in context even when this skill hasn't auto-loaded: the plugin's **SessionStart hook** injects a few-line pointer (invoke this skill before code work; which catalog files exist) into every session, and the **`CLAUDE.md` pointer** (see Bootstrapping) travels with the repo and reaches subagents (which inherit project instructions).
 - When **delegating** code or planning to a subagent, name the relevant `conventions/*.md` in its brief — it won't consult the catalog on its own.
 
 ## Scope: global vs project
@@ -48,7 +49,7 @@ No `.claude/conventions/` yet? Create it on first save — nothing else (no proj
 Ensure `CLAUDE.md` has this idempotent managed block (insert/update between the markers; create a minimal `CLAUDE.md` if none) — a pointer, not a mechanics copy, so it never drifts:
 ```
 <!-- coding-conventions:start -->
-Coding conventions for this repo live in `.claude/conventions/`. Before planning or writing code, read the relevant `<area>.md` and follow it; project conventions override personal/global. When the user corrects or steers a code style/structure/test choice (or asks to remember one), offer to record it in `.claude/conventions/` at the end of the turn.
+Coding conventions for this repo live in `.claude/conventions/`. Before planning or writing code, read the relevant `<area>.md` and follow it; project conventions override personal/global. After drafting a plan or code that includes tests/code, re-check each step against the relevant `<area>.md` and fix any drift before presenting (writing drifts to default shapes even when the convention is known). When the user corrects or steers a code style/structure/test choice (or asks to remember one), offer to record it in `.claude/conventions/` at the end of the turn.
 <!-- coding-conventions:end -->
 ```
 

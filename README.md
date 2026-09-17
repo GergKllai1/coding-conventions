@@ -29,7 +29,8 @@ It's language- and framework-agnostic: Kotlin, React, Terraform, Python, anythin
   conventions are in context while Claude *plans* a change (and inside planning subagents) — plans
   propose code and tests in your recorded shapes instead of generic ones that get fixed up later.
 - **Stays lean.** Entries are terse — rule · why · a pointer to a real example in your code — never
-  pasted snippets. They load on demand, so they don't bloat every conversation.
+  pasted snippets. A session-start hook adds only a few-line pointer (invoke the skill before code
+  work, plus which catalog files exist); the skill and conventions themselves load on demand.
 
 ## Why this, and not just native memory?
 

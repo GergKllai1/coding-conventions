@@ -8,10 +8,10 @@ description: Use when writing, reviewing, planning, or designing code; when the 
 A living, per-scope catalog of how code should be written, plus the mechanics for capturing and applying it. The skill ships the **engine**; conventions live in writable files so they survive plugin updates:
 
 - **Personal / cross-project** → `$CLAUDE_PLUGIN_DATA/conventions/<language>[-<framework>].md` — how you write code anywhere; use the `-<framework>` form only when the rule needs that framework's primitives. The session-start context carries the resolved absolute path; if it has no `Personal catalog (...)` line, the personal catalog is unavailable this session — offer project scope only and say why.
-- **Project** → `$CLAUDE_PROJECT_DIR/.claude/conventions/<area>.md` — how THIS repo does things (checked in), one file per concern (e.g. `testing.md`, `services.md`, `errors.md`); reuse an existing area file that fits before creating one. Plain data only: **never write a project `SKILL.md`** — a checked-in mechanics copy would drift from the plugin.
+- **Project** → `<git root>/.claude/conventions/<area>.md` — how THIS repo does things (checked in), one file per concern (e.g. `testing.md`, `services.md`, `errors.md`); reuse an existing area file that fits before creating one. Plain data only: **never write a project `SKILL.md`** — a checked-in mechanics copy would drift from the plugin.
 - **Shipped examples** (read-only) → `$CLAUDE_PLUGIN_ROOT/skills/coding-conventions/conventions/` — format reference, not content.
 
-Discover by listing the `conventions/` dirs (personal + project); read only the file matching what you're working on.
+Discover by listing the `conventions/` dirs (personal + project); read only the file matching what you're working on. The project catalog is that of the git root of the files being worked on (`git -C <path> rev-parse --show-toplevel`), which may differ from the session's start directory; fall back to `$CLAUDE_PROJECT_DIR`. This applies before writing a design spec, an implementation plan or any subagent brief, not only code; briefs name the catalog files by absolute path.
 
 ## Conventions only help when they're in context
 The one thing that makes or breaks this skill: a convention is followed only if it's loaded when the code is planned or written.

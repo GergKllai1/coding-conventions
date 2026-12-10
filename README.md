@@ -102,7 +102,7 @@ All commands are **manual and opt-in** — nothing scans or commits on its own.
 | Scope | Location |
 |-------|----------|
 | Personal / cross-project | `$CLAUDE_PLUGIN_DATA/conventions/` (persists across plugin updates) |
-| Project (team-shared) | `$CLAUDE_PROJECT_DIR/.claude/conventions/` (checked into the repo) |
+| Project (team-shared) | `<git root>/.claude/conventions/` (of the repo being worked on; checked in) |
 
 ## Other agents
 

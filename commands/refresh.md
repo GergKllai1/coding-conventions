@@ -4,7 +4,7 @@ description: Maintain the coding-conventions catalog itself — refresh drifted 
 
 Maintain the **convention catalog itself**. Use the **coding-conventions** skill's mechanics; do not reinvent them.
 
-Drift-check (steps 1–2) the project catalog `$CLAUDE_PROJECT_DIR/.claude/conventions/` (ignore `.align-skips.md`); the personal catalog `$CLAUDE_PLUGIN_DATA/conventions/` has no pointers, so hygiene (step 3) only. For each entry:
+Drift-check (steps 1–2) the project catalog `<git root>/.claude/conventions/` (ignore `.align-skips.md`); the personal catalog `$CLAUDE_PLUGIN_DATA/conventions/` has no pointers, so hygiene (step 3) only. For each entry:
 
 1. **Drift check (objective)** — the skill's staleness check (a missing or unknown sha counts as dirty).
    - Clean → leave it.

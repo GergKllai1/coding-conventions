@@ -3,7 +3,7 @@
 This file is a shipped, read-only **format example** — not real conventions. Your
 actual entries live in writable locations (see the skill overview): personal ones
 in `$CLAUDE_PLUGIN_DATA/conventions/`, project ones in
-`$CLAUDE_PROJECT_DIR/.claude/conventions/`.
+`<git root>/.claude/conventions/`.
 
 Personal files are named by language/framework (`kotlin-kotest.md`, `python.md`); project files
 by concern (`testing.md`, `services.md`, `errors.md`). Each entry follows this shape:

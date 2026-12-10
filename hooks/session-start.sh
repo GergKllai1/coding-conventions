@@ -15,8 +15,21 @@ personal_dir="${CLAUDE_PLUGIN_DATA:-}/conventions"
 personal=$(list_md "$personal_dir")
 project=$(list_md "${CLAUDE_PROJECT_DIR:-.}/.claude/conventions")
 
+nearby=""
+if [ -z "$project" ]; then
+  start=$(cd "${CLAUDE_PROJECT_DIR:-.}" 2>/dev/null && pwd -P)
+  for d in "$start"/*/ "$(dirname "$start")"/*/; do
+    d="${d%/}"
+    [ "$d" = "$start" ] && continue
+    files=$(list_md "$d/.claude/conventions")
+    [ -n "$files" ] && nearby="${nearby:+$nearby; }$(esc "$d")/.claude/conventions ($files)"
+  done
+fi
+
 if [ -n "$project" ]; then
   catalog="\nProject catalog (.claude/conventions/): $project."
+elif [ -n "$nearby" ]; then
+  catalog="\nProject catalogs in nearby repos: $nearby. When working in one of these repos, its catalog is the project catalog."
 else
   catalog="\nNo project catalog in this repo yet — the skill bootstraps one on the first approved save."
 fi
